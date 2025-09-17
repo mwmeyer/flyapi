@@ -1,0 +1,100 @@
+{
+  "airplanes": [
+    {
+      "id": 1,
+      "name": "Wright Flyer",
+      "manufacturer": "Wright Brothers",
+      "type": "Experimental",
+      "status": "historic",
+      "first_flight": "1903",
+      "max_speed": 48,
+      "range": 0.8,
+      "crew": 1,
+      "description": "The first powered, sustained, and controlled heavier-than-air human flight"
+    },
+    {
+      "id": 2,
+      "name": "Spirit of St. Louis",
+      "manufacturer": "Ryan Aircraft",
+      "type": "Long-range",
+      "status": "legendary",
+      "first_flight": "1927",
+      "max_speed": 185,
+      "range": 6400,
+      "crew": 1,
+      "description": "Custom-built aircraft for Charles Lindbergh's transatlantic flight"
+    },
+    {
+      "id": 3,
+      "name": "Supermarine Spitfire",
+      "manufacturer": "Supermarine",
+      "type": "Fighter",
+      "status": "legendary",
+      "first_flight": "1936",
+      "max_speed": 606,
+      "range": 1800,
+      "crew": 1,
+      "description": "Iconic British fighter aircraft that helped win the Battle of Britain"
+    },
+    {
+      "id": 4,
+      "name": "North American P-51 Mustang",
+      "manufacturer": "North American Aviation",
+      "type": "Fighter",
+      "status": "legendary",
+      "first_flight": "1940",
+      "max_speed": 703,
+      "range": 2750,
+      "crew": 1,
+      "description": "Long-range fighter that dominated the skies in WWII"
+    },
+    {
+      "id": 5,
+      "name": "Boeing B-17 Flying Fortress",
+      "manufacturer": "Boeing",
+      "type": "Bomber",
+      "status": "legendary",
+      "first_flight": "1935",
+      "max_speed": 462,
+      "range": 3200,
+      "crew": 10,
+      "description": "Heavy bomber famous for daylight precision bombing raids"
+    },
+    {
+      "id": 6,
+      "name": "Bell X-1",
+      "manufacturer": "Bell Aircraft",
+      "type": "Experimental",
+      "status": "legendary",
+      "first_flight": "1946",
+      "max_speed": 1540,
+      "range": 560,
+      "crew": 1,
+      "description": "First aircraft to break the sound barrier in level flight"
+    },
+    {
+      "id": 7,
+      "name": "Douglas DC-3",
+      "manufacturer": "Douglas Aircraft",
+      "type": "Transport",
+      "status": "classic",
+      "first_flight": "1935",
+      "max_speed": 346,
+      "range": 2400,
+      "crew": 3,
+      "description": "Revolutionary airliner that made commercial aviation viable"
+    },
+    {
+      "id": 8,
+      "name": "Cessna 172",
+      "manufacturer": "Cessna",
+      "type": "General Aviation",
+      "status": "modern",
+      "first_flight": "1955",
+      "max_speed": 302,
+      "range": 1289,
+      "crew": 1,
+      "description": "Most produced aircraft in history, perfect for training pilots"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Dooper Simple Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+        
+        .airplane-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .airplane-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .airplane-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .airplane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .airplane-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .airplane-manufacturer {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        
+        .airplane-description {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .airplane-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .spec-item {
+            text-align: center;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+        
+        .spec-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .airplane-type {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e2e8f0;
+            color: #475569;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card h2 {
+            margin-bottom: 25px;
+            color: #1e293b;
+            font-size: 1.4rem;
+        }
+        
+        .user-item, .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        
+        .user-item:hover, .activity-item:hover {
+            background: #e2e8f0;
+        }
+        
+        .user-info h3 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        
+        .user-email {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-inactive {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+        
+        .status-legendary {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-pioneer {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        
+        .status-ace {
+            background: #fce7f3;
+            color: #be185d;
+        }
+        
+        .status-veteran {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-historic {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        
+        .status-classic {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-modern {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .activity-time {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .airplane-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .airplane-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✈️ Airplane Dashboard</h1>
+            <p>Legendary aircraft throughout aviation history</p>
+        </div>
+        
+        <div class="airplane-grid" id="airplaneGrid">
+            <div class="loading">Loading airplanes...</div>
+        </div>
+    </div>
+    
+    <script>
+        // API base URL
+        const API_BASE = window.location.origin;
+        
+        // Fetch and display airplanes
+        async function loadAirplanes() {
+            try {
+                const response = await fetch(`${API_BASE}/api/airplanes`);
+                const airplanes = await response.json();
+                
+                const airplaneGrid = document.getElementById('airplaneGrid');
+                airplaneGrid.innerHTML = airplanes.map(plane => `
+                    <div class="airplane-card" onclick="showAirplaneDetails(${plane.id})" style="cursor: pointer;">
+                        <div class="airplane-header">
+                            <div>
+                                <div class="airplane-type">${plane.type}</div>
+                                <div class="airplane-name">${plane.name}</div>
+                                <div class="airplane-manufacturer">${plane.manufacturer} • First flight: ${plane.first_flight}</div>
+                            </div>
+                            <span class="status-badge status-${plane.status}">
+                                ${plane.status}
+                            </span>
+                        </div>
+                        
+                        <div class="airplane-description">
+                            ${plane.description}
+                        </div>
+                        
+                        <div class="airplane-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">${plane.max_speed}</div>
+                                <div class="spec-label">Max Speed (km/h)</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${plane.range}</div>
+                                <div class="spec-label">Range (km)</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${plane.crew}</div>
+                                <div class="spec-label">Crew</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">${new Date().getFullYear() - parseInt(plane.first_flight)}</div>
+                                <div class="spec-label">Years Old</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading airplanes:', error);
+                document.getElementById('airplaneGrid').innerHTML = 
+                    '<div class="error">Failed to load airplanes</div>';
+            }
+        }
+        
+        // Show airplane details (placeholder for future functionality)
+        function showAirplaneDetails(airplaneId) {
+            console.log('Show details for airplane ID:', airplaneId);
+            // Future: Could open a modal or navigate to airplane detail page
+        }
+        
+        // Load all data when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAirplanes();
+            
+            // Refresh data every 30 seconds
+            setInterval(() => {
+                loadAirplanes();
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
